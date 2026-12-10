@@ -19,7 +19,7 @@ export const mudanzas: ServicePageContent = {
         {
             title: 'Pre-mudança',
             items: [
-                'Descarte guiat',
+                'Descart guiat',
                 'Embalatge professional',
                 'Etiquetatge detallat',
             ],

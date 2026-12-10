@@ -69,7 +69,7 @@ export const home: HomeContent = {
                 keyword: 'FUNCIONALITAT',
                 description: 'Dissenyem sistemes d\'organització personalitzats que optimitzen l\'espai, aporten claredat visual i fan que cada peça estigui accessible.',
                 bullets: [
-                    'Descarte conscient acompanyat',
+                    'Descart conscient acompanyat',
                     'Optimització de l\'espai',
                     'Sistemes funcionals adaptats',
                 ],
