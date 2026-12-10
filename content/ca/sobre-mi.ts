@@ -10,7 +10,7 @@ export const sobreMi: AboutContent = {
         text: 'Més que ordenar,',
         accent: 'creo estructures que aporten calma.',
     },
-    greeting: 'Hola, soc la Silvia, fundadora d\'Ordenízate.',
+    greeting: 'Hola, soc la Sílvia, fundadora d\'Ordenízate.',
     paragraphs: [
         'Durant anys vaig entendre l\'ordre com una necessitat personal, una manera de reduir l\'estrès, aprofitar el temps al màxim i evitar tensions innecessàries en el dia a dia. Amb el temps vaig descobrir que no es tractava de perfeccionisme, sinó de funcionalitat real.',
         'Soc una persona amb TDAH i alta sensibilitat, i això m\'ha ensenyat una cosa important: l\'entorn influeix directament en com pensem, ens organitzem i ens sentim. Quan tot està desestructurat, la ment també ho està, i quan l\'espai està ordenat, la ment guanya calma i enfocament.',
@@ -20,5 +20,5 @@ export const sobreMi: AboutContent = {
     ],
     closing: 'Perquè l\'ordre no és rigidesa, és claredat, i la claredat allibera.',
     cta: 'Parlem',
-    imageAlt: 'Silvia - Organitzadora Professional d\'Ordenízate',
+    imageAlt: 'Sílvia - Organitzadora Professional d\'Ordenízate',
 };
