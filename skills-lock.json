@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "catalan-revision": {
+      "commit": "a65f26aca69d806d82f35e8cd2d6d21e15449d9e",
+      "computedHash": "430c2d8e1f47b81753b9a2c5d7cf0400cc56bb4025c1769e09469f74b4a918e6",
+      "skillPath": "SKILL.md",
+      "source": "gerardrosell-glitch/catalan-revision",
+      "sourceType": "github"
+    },
+    "escurca": {
+      "commit": "6255b82d5f25de5e8ef8ebd4bbe1fbeded0a1865",
+      "computedHash": "3b19fd54b4910cc696938565a1514cd74bfcb840f227ad5c8880ce6fe07fe788",
+      "skillPath": "skills/escurca/SKILL.md",
+      "source": "iamursky/sokrati",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
