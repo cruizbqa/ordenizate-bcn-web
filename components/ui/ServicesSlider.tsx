@@ -73,6 +73,7 @@ export function ServicesSlider({ children }: { children: React.ReactNode }) {
     return (
         <div className="relative mt-10 w-full">
             <div className="mx-auto w-full max-w-7xl">
+                {/* relative: los sr-only absolutos de las tarjetas deben quedar contenidos aquí */}
                 <div
                     ref={sliderRef}
                     onScroll={handleScroll}
@@ -80,7 +81,7 @@ export function ServicesSlider({ children }: { children: React.ReactNode }) {
                     onMouseLeave={handleMouseLeave}
                     onMouseUp={handleMouseUp}
                     onMouseMove={handleMouseMove}
-                    className={`flex overflow-x-auto gap-6 pb-6 px-4 sm:px-6 lg:px-8 -mx-4 sm:-mx-6 lg:-mx-8 ${isDragging ? 'cursor-grabbing snap-none scroll-auto' : 'cursor-grab snap-x snap-mandatory scroll-smooth'
+                    className={`relative flex overflow-x-auto gap-6 pb-6 px-4 sm:px-6 lg:px-8 -mx-4 sm:-mx-6 lg:-mx-8 ${isDragging ? 'cursor-grabbing snap-none scroll-auto' : 'cursor-grab snap-x snap-mandatory scroll-smooth'
                         }`}
                     style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                 >
