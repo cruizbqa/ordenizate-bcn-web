@@ -37,6 +37,8 @@ export function Select({
 
     // Mobile detection & Mounting state
     React.useEffect(() => {
+        // Client-only flag: the first paint must match the server, so it is set after mount.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setMounted(true);
         const checkMobile = () => {
             const userAgent = typeof window.navigator !== 'undefined' ? window.navigator.userAgent : '';
