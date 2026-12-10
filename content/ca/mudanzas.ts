@@ -13,11 +13,11 @@ export const mudanzas: ServicePageContent = {
     ],
     note: {
         label: 'Nota:',
-        text: 'El servei és completament adaptable: es pot delegar de manera integral o contractar únicament la fase de pre-mudança, mudança o post-mudança, segons les necessitats de cada llar.',
+        text: 'El servei és completament adaptable: es pot delegar de manera integral o contractar únicament la fase de premudança, mudança o postmudança, segons les necessitats de cada llar.',
     },
     bullets: [
         {
-            title: 'Pre-mudança',
+            title: 'Premudança',
             items: [
                 'Descarte guiat',
                 'Embalatge professional',
@@ -25,7 +25,7 @@ export const mudanzas: ServicePageContent = {
             ],
         },
         {
-            title: 'Post-mudança',
+            title: 'Postmudança',
             items: [
                 'Desembalatge integral i col·locació minuciosa',
                 'Organització funcional adaptada al teu estil de vida',

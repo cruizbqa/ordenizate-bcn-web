@@ -36,7 +36,7 @@ export const home: HomeContent = {
             { text: '.' },
             { br: 'all' },
             { br: 'all' },
-            { text: 'Amb base a Barcelona i disponible per a projectes a tot Espanya.' },
+            { text: 'Amb seu a Barcelona i disponible per a projectes a tot Espanya.' },
         ],
         ctaPrimary: 'Contacte',
         ctaWhatsapp: 'WhatsApp',
