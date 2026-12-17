@@ -5,6 +5,7 @@ import { useLocale, useMessages, useTranslations } from 'next-intl';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SITE_CONFIG } from '@/lib/constants';
+import { trackEvent, type ContactFormErrorType } from '@/lib/analytics';
 import { createContactSchema, type ContactFormData, type ContactErrorMessages } from '@/lib/contactSchema';
 import { Select } from '@/components/ui/Select';
 import { Input } from '@/components/ui/Input';
@@ -59,6 +60,7 @@ export function ContactForm() {
                 if (!fieldErrors[path]) fieldErrors[path] = issue.message;
             });
             setErrors(fieldErrors);
+            trackEvent('contact_form_error', { error_type: 'validation' });
             return;
         }
 
@@ -75,11 +77,19 @@ export function ContactForm() {
                 const data = await response.json();
 
                 if (!response.ok) {
+                    const errorType: ContactFormErrorType =
+                        data.code === 'RATE_LIMIT'
+                            ? 'rate_limit'
+                            : data.code === 'VALIDATION_ERROR'
+                                ? 'validation'
+                                : 'server';
+                    trackEvent('contact_form_error', { error_type: errorType });
                     setStatus('error');
                     setErrorMessage(data.message || t('errors.generic'));
                     return;
                 }
 
+                trackEvent('generate_lead');
                 setStatus('success');
                 setFormData({
                     name: '',
@@ -91,6 +101,7 @@ export function ContactForm() {
                     website: '',
                 });
             } catch {
+                trackEvent('contact_form_error', { error_type: 'network' });
                 setStatus('error');
                 setErrorMessage(t('errors.connection'));
             }

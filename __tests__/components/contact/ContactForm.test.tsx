@@ -1,7 +1,12 @@
 import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ContactForm } from '@/components/contact/ContactForm';
+import { trackEvent } from '@/lib/analytics';
 import { renderWithIntl } from '@/__tests__/test-utils';
+
+vi.mock('@/lib/analytics', () => ({ trackEvent: vi.fn() }));
+
+const mockTrackEvent = vi.mocked(trackEvent);
 
 // Mock SITE_CONFIG
 vi.mock('@/lib/constants', () => ({
@@ -71,6 +76,8 @@ describe('ContactForm Component', () => {
             // name, email, city, service, message, privacy
             expect(errors.length).toBeGreaterThanOrEqual(5);
         });
+
+        expect(mockTrackEvent).toHaveBeenCalledWith('contact_form_error', { error_type: 'validation' });
     });
 
     it('shows "Email no válido" for incorrect email format', async () => {
@@ -108,6 +115,10 @@ describe('ContactForm Component', () => {
             expect(screen.getByText(/¡Mensaje enviado correctamente!/i)).toBeInTheDocument();
         });
 
+        expect(mockTrackEvent).toHaveBeenCalledWith('generate_lead');
+        expect(JSON.stringify(mockTrackEvent.mock.calls)).not.toContain('Test User');
+        expect(JSON.stringify(mockTrackEvent.mock.calls)).not.toContain('test@example.com');
+
         expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining('/api/contact'), expect.any(Object));
         expect(JSON.parse(mockFetch.mock.calls[0][1].body).locale).toBe('es');
     });
@@ -115,7 +126,8 @@ describe('ContactForm Component', () => {
     it('handles server errors gracefully', async () => {
         mockFetch.mockResolvedValueOnce({
             ok: false,
-            json: async () => ({ message: 'Rate limit exceeded' }),
+            status: 429,
+            json: async () => ({ code: 'RATE_LIMIT', message: 'Rate limit exceeded' }),
         });
 
         renderWithIntl(<ContactForm />);
@@ -133,5 +145,48 @@ describe('ContactForm Component', () => {
         await waitFor(() => {
             expect(screen.getByText('Rate limit exceeded')).toBeInTheDocument();
         });
+
+        expect(mockTrackEvent).toHaveBeenCalledWith('contact_form_error', { error_type: 'rate_limit' });
+    });
+
+    it('tracks generic server errors', async () => {
+        mockFetch.mockResolvedValueOnce({
+            ok: false,
+            status: 500,
+            json: async () => ({ code: 'SERVER_ERROR', message: 'Error' }),
+        });
+
+        renderWithIntl(<ContactForm />);
+        fillValidForm();
+        fireEvent.click(screen.getByRole('button', { name: /Enviar mensaje/i }));
+
+        await waitFor(() => {
+            expect(screen.getByText('Error')).toBeInTheDocument();
+        });
+
+        expect(mockTrackEvent).toHaveBeenCalledWith('contact_form_error', { error_type: 'server' });
+    });
+
+    it('tracks network failures', async () => {
+        mockFetch.mockRejectedValueOnce(new Error('offline'));
+
+        renderWithIntl(<ContactForm />);
+        fillValidForm();
+        fireEvent.click(screen.getByRole('button', { name: /Enviar mensaje/i }));
+
+        await waitFor(() => {
+            expect(screen.getByText(/Error de conexión/i)).toBeInTheDocument();
+        });
+
+        expect(mockTrackEvent).toHaveBeenCalledWith('contact_form_error', { error_type: 'network' });
     });
 });
+
+function fillValidForm() {
+    fireEvent.change(screen.getByLabelText(/Nombre/i), { target: { value: 'Test User', name: 'name' } });
+    fireEvent.change(screen.getByLabelText(/Email/i), { target: { value: 'test@example.com', name: 'email' } });
+    fireEvent.change(screen.getByLabelText(/Ciudad/i), { target: { value: 'Test City', name: 'city' } });
+    fireEvent.change(screen.getByLabelText(/Mensaje/i), { target: { value: 'Valid message', name: 'message' } });
+    fireEvent.change(screen.getByTestId('mock-select'), { target: { value: 'estancias' } });
+    fireEvent.click(screen.getByLabelText(/He leído y acepto/i));
+}
