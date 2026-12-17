@@ -6,7 +6,7 @@ import { setRequestLocale } from "next-intl/server";
 import "../globals.css";
 import { cn } from "@/lib/utils";
 import { htmlLang, ogLocale, localeOrDefault } from "@/lib/i18n";
-import { localizedUrl } from "@/lib/metadata";
+import { localizedUrl, OG_IMAGE } from "@/lib/metadata";
 import { getContent } from "@/content";
 import { routing } from "@/i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
@@ -46,20 +46,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: 'Ordenízate',
       locale: ogLocale[localeOrDefault(locale)],
       type: 'website',
-      images: [
-        {
-          url: '/images/hero-home-2.jpg',
-          width: 1200,
-          height: 1800,
-          alt: home.meta.imageAlt,
-        },
-      ],
+      images: [OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title: home.meta.twitterTitle,
       description: home.meta.ogDescription,
-      images: ['/images/hero-home-2.jpg'],
+      images: [OG_IMAGE.url],
     },
   };
 }

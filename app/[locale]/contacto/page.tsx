@@ -8,7 +8,7 @@ import { ContactItem } from '@/components/ui/ContactItem';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { MapPin, Mail, MessageCircle } from 'lucide-react';
 import { getContent } from '@/content';
-import { buildMetadata, localizedUrl } from '@/lib/metadata';
+import { buildMetadata, localizedUrl, OG_IMAGE } from '@/lib/metadata';
 import { ogLocale, localeOrDefault } from '@/lib/i18n';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
             description: contacto.meta.ogDescription,
             url: localizedUrl('/contacto', locale),
             locale: ogLocale[localeOrDefault(locale)],
-            images: ['/images/contact-ordenizate.jpg'],
+            images: [OG_IMAGE],
         },
     };
 }
