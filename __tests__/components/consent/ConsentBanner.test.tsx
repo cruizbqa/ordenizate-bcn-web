@@ -1,5 +1,5 @@
 import { screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ConsentProvider } from '@/components/consent/ConsentProvider';
 import { CookieBanner } from '@/components/consent/CookieBanner';
 import { Footer } from '@/components/layout/Footer';
@@ -70,6 +70,29 @@ describe('cookie consent UI', () => {
   it.each(['accepted', 'rejected'] as const)('keeps the banner hidden for a fresh stored %s choice', (choice) => {
     saveConsent(choice);
     renderWithIntl(<ConsentProvider><CookieBanner /></ConsentProvider>);
+    expect(screen.queryByRole('region', { name: 'Uso de cookies' })).not.toBeInTheDocument();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('shows the banner and works when localStorage is unavailable', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('storage blocked');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('storage blocked');
+    });
+
+    renderWithIntl(<ConsentProvider><CookieBanner /><Footer /></ConsentProvider>);
+    expect(screen.getByRole('region', { name: 'Uso de cookies' })).toBeInTheDocument();
+
+    expect(() => fireEvent.click(screen.getByRole('button', { name: 'Aceptar' }))).not.toThrow();
+    expect(screen.queryByRole('region', { name: 'Uso de cookies' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cookies' }));
+    expect(() => fireEvent.click(screen.getByRole('button', { name: 'Rechazar' }))).not.toThrow();
     expect(screen.queryByRole('region', { name: 'Uso de cookies' })).not.toBeInTheDocument();
   });
 

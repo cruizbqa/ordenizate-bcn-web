@@ -149,6 +149,24 @@ describe('ContactForm Component', () => {
         expect(mockTrackEvent).toHaveBeenCalledWith('contact_form_error', { error_type: 'rate_limit' });
     });
 
+    it('maps API validation errors to validation', async () => {
+        mockFetch.mockResolvedValueOnce({
+            ok: false,
+            status: 400,
+            json: async () => ({ code: 'VALIDATION_ERROR', message: 'Invalid input' }),
+        });
+
+        renderWithIntl(<ContactForm />);
+        fillValidForm();
+        fireEvent.click(screen.getByRole('button', { name: /Enviar mensaje/i }));
+
+        await waitFor(() => {
+            expect(screen.getByText('Invalid input')).toBeInTheDocument();
+        });
+
+        expect(mockTrackEvent).toHaveBeenCalledWith('contact_form_error', { error_type: 'validation' });
+    });
+
     it('tracks generic server errors', async () => {
         mockFetch.mockResolvedValueOnce({
             ok: false,

@@ -44,6 +44,18 @@ describe('consent storage', () => {
     expect(readConsent()).toBeNull();
   });
 
+  it('returns null and ignores writes when localStorage is unavailable', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('storage blocked');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('storage blocked');
+    });
+
+    expect(readConsent()).toBeNull();
+    expect(() => saveConsent('accepted')).not.toThrow();
+  });
+
   it('clears only GA cookies', () => {
     clearAnalyticsCookies();
     expect(document.cookie).not.toContain('_ga=');
