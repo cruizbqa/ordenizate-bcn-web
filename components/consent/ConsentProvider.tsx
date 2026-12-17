@@ -1,11 +1,18 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import {
+    createContext,
+    useContext,
+    useState,
+    useSyncExternalStore,
+    type ReactNode,
+} from 'react';
 import {
     clearAnalyticsCookies,
     readConsent,
     reloadPage,
     saveConsent,
+    type ConsentChoice,
 } from '@/lib/consent';
 
 export type ConsentStatus = 'unknown' | 'accepted' | 'rejected';
@@ -18,32 +25,47 @@ export interface ConsentContextValue {
     openBanner: () => void;
 }
 
+type ConsentSnapshot = ConsentChoice | null | 'server';
+
 const ConsentContext = createContext<ConsentContextValue | null>(null);
 
-export function ConsentProvider({ children }: { children: ReactNode }) {
-    const [status, setStatus] = useState<ConsentStatus>('unknown');
-    const [isBannerOpen, setIsBannerOpen] = useState(false);
+function subscribeConsent(onStoreChange: () => void) {
+    window.addEventListener('storage', onStoreChange);
+    return () => window.removeEventListener('storage', onStoreChange);
+}
 
-    useEffect(() => {
-        const stored = readConsent();
-        if (stored) {
-            setStatus(stored.choice);
-        } else {
-            setIsBannerOpen(true);
-        }
-    }, []);
+function getConsentSnapshot(): ConsentSnapshot {
+    return readConsent()?.choice ?? null;
+}
+
+function getServerConsentSnapshot(): ConsentSnapshot {
+    return 'server';
+}
+
+export function ConsentProvider({ children }: { children: ReactNode }) {
+    const stored = useSyncExternalStore(
+        subscribeConsent,
+        getConsentSnapshot,
+        getServerConsentSnapshot
+    );
+    const [choice, setChoice] = useState<ConsentChoice | null>(null);
+    const [bannerRequested, setBannerRequested] = useState(false);
+
+    const isHydrating = stored === 'server';
+    const status: ConsentStatus = choice ?? (isHydrating || stored === null ? 'unknown' : stored);
+    const isBannerOpen = !isHydrating && (bannerRequested || status === 'unknown');
 
     const accept = () => {
         saveConsent('accepted');
-        setStatus('accepted');
-        setIsBannerOpen(false);
+        setChoice('accepted');
+        setBannerRequested(false);
     };
 
     const reject = () => {
         const wasAccepted = status === 'accepted';
         saveConsent('rejected');
-        setStatus('rejected');
-        setIsBannerOpen(false);
+        setChoice('rejected');
+        setBannerRequested(false);
 
         if (wasAccepted) {
             clearAnalyticsCookies();
@@ -52,7 +74,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     };
 
     const openBanner = () => {
-        setIsBannerOpen(true);
+        setBannerRequested(true);
     };
 
     return (

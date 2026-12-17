@@ -39,7 +39,7 @@ describe('AnalyticsClickTracker', () => {
     render(
       <>
         <AnalyticsClickTracker />
-        <a href="/es/servicios" onClick={(event) => event.preventDefault()}>Servicios</a>
+        <a href="https://ordenizate.es/servicios" onClick={(event) => event.preventDefault()}>Servicios</a>
         <button type="button">Botón</button>
       </>
     );
