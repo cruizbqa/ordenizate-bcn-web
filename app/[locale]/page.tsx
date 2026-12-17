@@ -10,7 +10,7 @@ import { Section } from '@/components/ui/Section';
 import { ServicesSlider } from '@/components/ui/ServicesSlider';
 import { Check, Home, Sparkles, Clock, Truck, Shirt, ChefHat, ToyBrick, Monitor } from 'lucide-react';
 import { getContent } from '@/content';
-import { buildMetadata, localizedUrl } from '@/lib/metadata';
+import { buildMetadata, localizedUrl, OG_IMAGE } from '@/lib/metadata';
 import { ogLocale, localeOrDefault } from '@/lib/i18n';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -25,20 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: 'Ordenízate',
       locale: ogLocale[localeOrDefault(locale)],
       type: 'website',
-      images: [
-        {
-          url: '/images/hero-home-2.jpg',
-          width: 1200,
-          height: 1800,
-          alt: home.meta.imageAlt,
-        },
-      ],
+      images: [OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title: home.meta.twitterTitle,
       description: home.meta.ogDescription,
-      images: ['/images/hero-home-2.jpg'],
+      images: [OG_IMAGE.url],
     },
   };
 }

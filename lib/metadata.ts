@@ -5,6 +5,13 @@ import type { PageMeta, RouteHref } from '@/content/types';
 
 export const SITE_URL = 'https://ordenizate.es';
 
+export const OG_IMAGE = {
+    url: '/images/og-logo.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Ordenízate',
+};
+
 export function localizedUrl(href: RouteHref, locale: string): string {
     return `${SITE_URL}${getPathname({ href, locale: localeOrDefault(locale) })}`;
 }
@@ -34,6 +41,13 @@ export function buildMetadata(meta: PageMeta, locale: string): Metadata {
             siteName: 'Ordenízate',
             locale: ogLocale[localeOrDefault(locale)],
             type: 'website',
+            images: [OG_IMAGE],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: meta.title,
+            description: meta.description,
+            images: [OG_IMAGE.url],
         },
         alternates: {
             canonical,
