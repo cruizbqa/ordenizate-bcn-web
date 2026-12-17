@@ -19,6 +19,7 @@
     "rights": "Todos los derechos reservados.",
     "legalNotice": "Aviso Legal",
     "privacy": "Política de Privacidad",
+    "cookies": "Cookies",
     "servicesList": {
       "mudanzas": "Mudanzas (Pre + Post)",
       "armarios": "Armarios y Vestidores",
@@ -27,6 +28,12 @@
       "infantil": "Organización Infantil",
       "online": "Asesoría Online"
     }
+  },
+  "cookies": {
+    "title": "Uso de cookies",
+    "description": "Usamos cookies de Google Analytics solo si nos das tu consentimiento para saber cómo se utiliza la web. Puedes aceptarlas o rechazarlas; tu elección se guarda durante un máximo de 24 meses. Más información en nuestra <link>Política de Privacidad</link>.",
+    "accept": "Aceptar",
+    "reject": "Rechazar"
   },
   "form": {
     "labels": {

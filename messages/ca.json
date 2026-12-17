@@ -19,6 +19,7 @@
     "rights": "Tots els drets reservats.",
     "legalNotice": "Avís legal",
     "privacy": "Política de Privacitat",
+    "cookies": "Galetes",
     "servicesList": {
       "mudanzas": "Mudances (Pre + Post)",
       "armarios": "Armaris i Vestidors",
@@ -27,6 +28,12 @@
       "infantil": "Organització Infantil",
       "online": "Assessorament en línia"
     }
+  },
+  "cookies": {
+    "title": "Ús de galetes",
+    "description": "Utilitzem galetes de Google Analytics només si ens dones el teu consentiment per saber com s'utilitza la web. Pots acceptar-les o rebutjar-les; la teva elecció es guarda durant un màxim de 24 mesos. Més informació a la nostra <link>Política de Privacitat</link>.",
+    "accept": "Acceptar",
+    "reject": "Rebutjar"
   },
   "form": {
     "labels": {
