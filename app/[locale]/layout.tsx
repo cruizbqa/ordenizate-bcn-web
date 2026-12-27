@@ -15,6 +15,7 @@ import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
 import { AnalyticsClickTracker } from "@/components/analytics/AnalyticsClickTracker";
+import { getMeasurementId } from "@/lib/analytics";
 
 const mosk = localFont({
   src: [
@@ -135,7 +136,7 @@ export default async function LocaleLayout({
             </main>
             <Footer />
             <CookieBanner />
-            <AnalyticsScripts />
+            <AnalyticsScripts gaId={getMeasurementId()} />
             <AnalyticsClickTracker />
           </ConsentProvider>
         </NextIntlClientProvider>

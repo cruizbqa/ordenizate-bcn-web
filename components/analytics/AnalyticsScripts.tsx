@@ -2,11 +2,10 @@
 
 import Script from 'next/script';
 import { useConsent } from '@/components/consent/ConsentProvider';
-import { buildAnalyticsInitScript, getMeasurementId } from '@/lib/analytics';
+import { buildAnalyticsInitScript } from '@/lib/analytics';
 
-export function AnalyticsScripts() {
+export function AnalyticsScripts({ gaId }: { gaId: string | null }) {
     const { status } = useConsent();
-    const gaId = getMeasurementId();
 
     if (status !== 'accepted' || !gaId) return null;
 

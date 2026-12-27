@@ -1,5 +1,5 @@
 import { screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ConsentProvider } from '@/components/consent/ConsentProvider';
 import { CookieBanner } from '@/components/consent/CookieBanner';
 import { AnalyticsScripts } from '@/components/analytics/AnalyticsScripts';
@@ -22,10 +22,10 @@ vi.mock('next/script', () => ({
   ),
 }));
 
-function renderScripts() {
+function renderScripts(gaId: string | null = 'G-TEST123') {
   return renderWithIntl(
     <ConsentProvider>
-      <AnalyticsScripts />
+      <AnalyticsScripts gaId={gaId} />
       <CookieBanner />
     </ConsentProvider>
   );
@@ -34,11 +34,6 @@ function renderScripts() {
 describe('AnalyticsScripts', () => {
   beforeEach(() => {
     localStorage.clear();
-    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', 'G-TEST123');
-  });
-
-  afterEach(() => {
-    vi.unstubAllEnvs();
   });
 
   it('does not render any Google script before consent', () => {
@@ -74,10 +69,9 @@ describe('AnalyticsScripts', () => {
     expect(screen.queryByTestId('ga-init')).not.toBeInTheDocument();
   });
 
-  it.each(['', 'not-an-id', 'G-ABC"><script>alert(1)</script>'])('never renders scripts for invalid id %s', (id) => {
-    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', id);
+  it('does not render scripts without a measurement ID', () => {
     saveConsent('accepted');
-    renderScripts();
+    renderScripts(null);
     expect(screen.queryByTestId('ga-init')).not.toBeInTheDocument();
     expect(screen.queryByTestId('ga-script')).not.toBeInTheDocument();
   });

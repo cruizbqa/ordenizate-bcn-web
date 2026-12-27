@@ -17,7 +17,7 @@ declare global {
 }
 
 export function getMeasurementId(): string | null {
-    const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+    const id = process.env.GA_MEASUREMENT_ID?.trim();
     return id && /^G-[A-Z0-9]+$/.test(id) ? id : null;
 }
 

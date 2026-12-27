@@ -14,16 +14,16 @@ describe('analytics helpers', () => {
   });
 
   it('accepts only valid G- measurement IDs', () => {
-    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', 'G-ABC123');
+    vi.stubEnv('GA_MEASUREMENT_ID', 'G-ABC123');
     expect(getMeasurementId()).toBe('G-ABC123');
 
-    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', '');
+    vi.stubEnv('GA_MEASUREMENT_ID', '');
     expect(getMeasurementId()).toBeNull();
 
-    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', 'not-an-id');
+    vi.stubEnv('GA_MEASUREMENT_ID', 'not-an-id');
     expect(getMeasurementId()).toBeNull();
 
-    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', 'G-ABC"><script>alert(1)</script>');
+    vi.stubEnv('GA_MEASUREMENT_ID', 'G-ABC"><script>alert(1)</script>');
     expect(getMeasurementId()).toBeNull();
   });
 
