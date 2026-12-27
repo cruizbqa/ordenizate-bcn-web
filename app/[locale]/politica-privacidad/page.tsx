@@ -104,7 +104,33 @@ export default async function PoliticaPrivacidadPage({ params }: { params: Promi
                         </section>
 
                         <section>
-                            <h2 className="text-2xl font-serif font-semibold text-charcoal-900 mb-4">8. Cambios en la Política</h2>
+                            <h2 className="text-2xl font-serif font-semibold text-charcoal-900 mb-4">8. Cookies y Google Analytics</h2>
+                            <p>
+                                Utilizamos Google Analytics 4, un servicio de Google (Google Ireland Limited / Google LLC), únicamente si aceptas
+                                las cookies de analítica mediante el banner de cookies. Si las rechazas o no das tu consentimiento, no se cargan
+                                scripts ni cookies de Google Analytics.
+                            </p>
+                            <p className="mt-4">
+                                La finalidad es medir visitas, páginas y servicios consultados, origen aproximado del tráfico, idioma, clics en
+                                WhatsApp, Instagram, teléfono y email, y el resultado del formulario de contacto (envío correcto o error). No
+                                enviamos a Google Analytics tu nombre, email, ciudad, mensaje ni ningún otro dato personal del formulario.
+                            </p>
+                            <p className="mt-4">
+                                Cookies utilizadas: <code>_ga</code> y <code>_ga_&lt;ID&gt;</code>, con una duración máxima de 13 meses
+                                (33.696.000 segundos) y sin renovación automática. Tu elección de consentimiento se guarda en el almacenamiento
+                                local del navegador (<code>localStorage</code>) durante un máximo de 24 meses; transcurrido ese plazo volveremos a
+                                preguntarte.
+                            </p>
+                            <p className="mt-4">
+                                La retención de datos configurada en la propiedad de Google Analytics 4 es de 14 meses. Puedes aceptar, rechazar o
+                                retirar tu consentimiento en cualquier momento desde el enlace «Cookies» del pie de página; al retirarlo eliminamos
+                                las cookies de analítica y dejamos de cargar Google Analytics. También puedes eliminar las cookies desde la
+                                configuración de tu navegador.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 className="text-2xl font-serif font-semibold text-charcoal-900 mb-4">9. Cambios en la Política</h2>
                             <p>
                                 {SITE_CONFIG.name} se reserva el derecho a modificar la presente política para adaptarla a novedades legislativas o jurisprudenciales.
                             </p>

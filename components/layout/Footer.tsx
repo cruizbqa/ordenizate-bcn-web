@@ -4,11 +4,13 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SITE_CONFIG } from "@/lib/constants";
 import { handleInstagramDeepLink } from "@/lib/utils";
+import { useConsent } from "@/components/consent/ConsentProvider";
 import { Container } from "../ui/Container";
 
 
 export function Footer() {
     const t = useTranslations('footer');
+    const { openBanner } = useConsent();
 
     return (
         <footer className="bg-sand-100 border-t border-sand-200 pt-16 pb-8">
@@ -71,6 +73,7 @@ export function Footer() {
                     <div className="flex gap-6">
                         <Link href="/aviso-legal" locale="es" className="hover:text-sage-600">{t('legalNotice')}</Link>
                         <Link href="/politica-privacidad" locale="es" className="hover:text-sage-600">{t('privacy')}</Link>
+                        <button type="button" onClick={openBanner} className="hover:text-sage-600 transition-colors cursor-pointer">{t('cookies')}</button>
                     </div>
                 </div>
             </Container>

@@ -11,6 +11,11 @@ import { getContent } from "@/content";
 import { routing } from "@/i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ConsentProvider } from "@/components/consent/ConsentProvider";
+import { CookieBanner } from "@/components/consent/CookieBanner";
+import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
+import { AnalyticsClickTracker } from "@/components/analytics/AnalyticsClickTracker";
+import { getMeasurementId } from "@/lib/analytics";
 
 const mosk = localFont({
   src: [
@@ -124,11 +129,16 @@ export default async function LocaleLayout({
           }}
         />
         <NextIntlClientProvider>
-          <Navbar />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <Footer />
+          <ConsentProvider>
+            <Navbar />
+            <main className="flex-grow">
+              {children}
+            </main>
+            <Footer />
+            <CookieBanner />
+            <AnalyticsScripts gaId={getMeasurementId()} />
+            <AnalyticsClickTracker />
+          </ConsentProvider>
         </NextIntlClientProvider>
       </body>
     </html>
