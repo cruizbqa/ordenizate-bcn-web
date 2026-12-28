@@ -20,7 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
             title: contacto.meta.ogTitle,
             description: contacto.meta.ogDescription,
             url: localizedUrl('/contacto', locale),
+            siteName: 'Ordenízate',
             locale: ogLocale[localeOrDefault(locale)],
+            type: 'website',
             images: [OG_IMAGE],
         },
     };

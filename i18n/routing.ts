@@ -6,6 +6,8 @@ export const routing = defineRouting({
   defaultLocale,
   localePrefix: 'always',
   localeDetection: false,
+  localeCookie: false,
+  alternateLinks: false,
   pathnames: {
     '/': '/',
     '/sobre-mi': { es: '/sobre-mi', ca: '/qui-soc' },

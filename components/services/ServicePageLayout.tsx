@@ -1,3 +1,4 @@
+import { getLocale } from 'next-intl/server';
 import type { LucideIcon } from 'lucide-react';
 import NextImage from 'next/image';
 import { Check } from 'lucide-react';
@@ -7,6 +8,9 @@ import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { ServiceItem } from '@/components/ui/ServiceItem';
 import type { ServicePageContent } from '@/content/types';
+import { localeOrDefault } from '@/lib/i18n';
+import { buildServiceSchema } from '@/lib/schema';
+import { JsonLd } from '@/components/seo/JsonLd';
 
 type ServicePageLayoutProps = {
     content: ServicePageContent;
@@ -19,7 +23,7 @@ type ServicePageLayoutProps = {
     itemIcons?: React.ReactNode[];
 };
 
-export function ServicePageLayout({
+export async function ServicePageLayout({
     content,
     icon: Icon,
     badgeClass,
@@ -29,8 +33,18 @@ export function ServicePageLayout({
     sectionClass,
     itemIcons,
 }: ServicePageLayoutProps) {
+    const locale = localeOrDefault(await getLocale());
+
     return (
         <Section className={sectionClass}>
+            <JsonLd
+                data={buildServiceSchema({
+                    name: content.h1,
+                    description: content.meta.description,
+                    href: content.meta.canonical,
+                    locale,
+                })}
+            />
             <Container>
                 <article className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'} gap-12 items-center`}>
                     <div className="flex-1">

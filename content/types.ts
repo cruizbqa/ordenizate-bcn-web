@@ -15,6 +15,11 @@ export type PageMeta = {
     canonical: RouteHref;
 };
 
+export type FaqItem = {
+    question: string;
+    answer: string;
+};
+
 export type ServiceHref =
     | '/servicios/mudanzas'
     | '/servicios/armarios'
@@ -64,6 +69,10 @@ export type HomeContent = {
         text: string;
         primary: string;
         whatsapp: string;
+    };
+    faq: {
+        heading: string;
+        items: FaqItem[];
     };
 };
 

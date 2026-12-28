@@ -137,4 +137,25 @@ export const home: HomeContent = {
         primary: 'Reservar sessió',
         whatsapp: 'Contactar per WhatsApp',
     },
+    faq: {
+        heading: 'Preguntes freqüents',
+        items: [
+            {
+                question: 'Quins serveis d\'organització ofereix Ordenízate?',
+                answer: 'Ofereix serveis de mudances (pre i post), organització d\'armaris i vestidors, cuines i rebosts, estades, espais infantils i assessorament en línia.',
+            },
+            {
+                question: 'A quina zona treballa Ordenízate?',
+                answer: 'El servei presencial es presta a Barcelona i els voltants. L\'assessorament en línia està disponible per a projectes a tot Espanya.',
+            },
+            {
+                question: 'Com és el procés de treball?',
+                answer: 'Primer parlem per entendre les teves necessitats. Després reps un pla personalitzat sense compromís, organitzem l\'espai aplicant el sistema definit i fem seguiment per resoldre dubtes i mantenir l\'ordre.',
+            },
+            {
+                question: 'Com puc demanar informació o una proposta?',
+                answer: 'Pots escriure\'ns a info@ordenizate.es, contactar per WhatsApp al +34 636 75 67 84 o utilitzar el formulari de la pàgina de contacte.',
+            },
+        ],
+    },
 };

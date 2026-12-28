@@ -8,10 +8,13 @@ import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { ServicesSlider } from '@/components/ui/ServicesSlider';
+import { FaqSection } from '@/components/ui/FaqSection';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { Check, Home, Sparkles, Clock, Truck, Shirt, ChefHat, ToyBrick, Monitor } from 'lucide-react';
 import { getContent } from '@/content';
 import { buildMetadata, localizedUrl, OG_IMAGE } from '@/lib/metadata';
 import { ogLocale, localeOrDefault } from '@/lib/i18n';
+import { buildFaqSchema } from '@/lib/schema';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -188,6 +191,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </Container>
       </Section>
+
+      {/* FAQ */}
+      <FaqSection heading={home.faq.heading} items={home.faq.items} />
+      <JsonLd data={buildFaqSchema(home.faq.items)} />
 
       {/* Final CTA */}
       <Section className="bg-charcoal-900 text-white text-center" spacing="lg">
