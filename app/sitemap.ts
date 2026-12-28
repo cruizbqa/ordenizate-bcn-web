@@ -50,11 +50,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }));
     });
 
-    const legal = legalRoutes.map((route) => ({
-        url: localizedUrl(route.path, defaultLocale),
-        changeFrequency: route.changeFrequency,
-        priority: route.priority,
-    }));
+    const legal = legalRoutes.map((route) => {
+        const url = localizedUrl(route.path, defaultLocale);
+        return {
+            url,
+            changeFrequency: route.changeFrequency,
+            priority: route.priority,
+            alternates: {
+                languages: {
+                    [htmlLang[defaultLocale]]: url,
+                    'x-default': url,
+                },
+            },
+        };
+    });
 
     return [...bilingual, ...legal];
 }

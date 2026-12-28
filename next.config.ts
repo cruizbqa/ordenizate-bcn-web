@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/:locale(es|ca)/:path((?!index$).*).html',
+        destination: '/:locale/:path',
+        permanent: true,
+      },
+      {
         source: '/:path((?!index$).*).html',
         destination: '/es/:path*',
         permanent: true,

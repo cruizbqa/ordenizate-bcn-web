@@ -6,7 +6,7 @@ import { setRequestLocale } from "next-intl/server";
 import "../globals.css";
 import { cn } from "@/lib/utils";
 import { htmlLang, ogLocale, localeOrDefault } from "@/lib/i18n";
-import { localizedUrl, OG_IMAGE } from "@/lib/metadata";
+import { localizedUrl, OG_IMAGE, SITE_URL } from "@/lib/metadata";
 import { getContent } from "@/content";
 import { routing } from "@/i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
@@ -16,6 +16,8 @@ import { CookieBanner } from "@/components/consent/CookieBanner";
 import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
 import { AnalyticsClickTracker } from "@/components/analytics/AnalyticsClickTracker";
 import { getMeasurementId } from "@/lib/analytics";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBusinessGraph } from "@/lib/schema";
 
 const mosk = localFont({
   src: [
@@ -38,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const home = getContent(locale).home;
 
   return {
-    metadataBase: new URL('https://ordenizate.es'),
+    metadataBase: new URL(SITE_URL),
     title: {
       template: '%s | Ordenízate Bcn',
       default: home.meta.title,
@@ -80,7 +82,6 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const home = getContent(locale).home;
 
   return (
     <html lang={htmlLang[locale]} className="scroll-smooth">
@@ -91,43 +92,7 @@ export default async function LocaleLayout({
           "antialiased min-h-screen flex flex-col bg-sand-50"
         )}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "name": "Ordenízate",
-              "image": "https://ordenizate.es/images/hero-home-2.jpg",
-              "@id": "https://ordenizate.es",
-              "url": localizedUrl('/', locale),
-              "inLanguage": htmlLang[locale],
-              "availableLanguage": ["es", "ca"],
-              "telephone": "+34636757684",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Barcelona",
-                "addressRegion": "Barcelona",
-                "addressCountry": "ES"
-              },
-              "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 41.3874,
-                "longitude": 2.1686
-              },
-              "areaServed": locale === 'ca' ? "Barcelona i àrea metropolitana" : "Barcelona y área metropolitana",
-              "sameAs": ["https://instagram.com/ordenizatebcn/"],
-              "description": home.meta.description,
-              "priceRange": "$$",
-              "makesOffer": home.services.items.map((service) => ({
-                "@type": "Service",
-                "name": service.title,
-                "url": localizedUrl(service.href, locale),
-                "provider": { "@id": "https://ordenizate.es" },
-              }))
-            })
-          }}
-        />
+        <JsonLd data={buildBusinessGraph()} />
         <NextIntlClientProvider>
           <ConsentProvider>
             <Navbar />
